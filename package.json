@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "envsync-check": "./bin/run.js"
+    "envsync-check": "bin/run.js"
   },
   "scripts": {
     "build": "tsup && oclif manifest",
@@ -39,7 +39,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DevXLabs05/envsync-check.git"
+    "url": "git+https://github.com/DevXLabs05/envsync-check.git"
   },
   "dependencies": {
     "@oclif/core": "^3.1.2",
