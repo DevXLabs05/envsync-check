@@ -1,0 +1,27 @@
+reference: .env.example
+
+sources:
+  - name: local-env
+    type: local
+    path: .env
+
+  - name: local-example
+    type: local
+    path: .env.example
+
+  - name: github-secrets
+    type: github
+    repo: DevXLabs05/envsync-check
+    kinds: [secrets, variables]   # include both secrets and variables
+
+  - name: cloudflare-production
+    type: cloudflare
+    project: my-pages-project     # Cloudflare Pages project name
+    environment: production       # production | preview
+
+ignore:
+  - "NODE_ENV"
+  - "DEBUG*"        # glob patterns supported
+
+mapping:            # optional: map a different variable name used in one source to another
+  DATABASE_URL: DB_CONNECTION_STRING

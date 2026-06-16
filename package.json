@@ -1,0 +1,77 @@
+{
+  "name": "envsync-check",
+  "version": "1.0.0",
+  "description": "Environment variable drift detection across local files, GitHub Actions, and Cloudflare Pages.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "envsync-check": "./bin/run.js"
+  },
+  "scripts": {
+    "build": "tsup && oclif manifest",
+    "lint": "eslint src test --ext .ts",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepack": "pnpm build",
+    "prepare": "husky"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "oclif.manifest.json"
+  ],
+  "oclif": {
+    "bin": "envsync-check",
+    "dirname": "envsync-check",
+    "commands": "./dist/commands",
+    "topicSeparator": " "
+  },
+  "keywords": [
+    "env",
+    "environment",
+    "sync",
+    "drift",
+    "github",
+    "cloudflare",
+    "dotenv"
+  ],
+  "author": "DevXLabs05",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DevXLabs05/envsync-check.git"
+  },
+  "dependencies": {
+    "@oclif/core": "^3.1.2",
+    "@octokit/rest": "^20.0.2",
+    "chalk": "^5.3.0",
+    "cli-table3": "^0.6.3",
+    "dotenv": "^16.4.4",
+    "minimatch": "^10.2.5",
+    "yaml": "^2.9.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@typescript-eslint/eslint-plugin": "^7.0.2",
+    "@typescript-eslint/parser": "^7.0.2",
+    "@vitest/coverage-v8": "^1.6.1",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "msw": "^2.2.1",
+    "oclif": "^4.3.0",
+    "prettier": "^3.2.5",
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.3.1"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}

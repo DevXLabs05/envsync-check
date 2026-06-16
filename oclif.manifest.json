@@ -1,0 +1,238 @@
+{
+  "commands": {
+    "ci": {
+      "aliases": [],
+      "args": {},
+      "description": "Run environment sync check for CI environments",
+      "flags": {
+        "config": {
+          "char": "c",
+          "description": "Path to config file",
+          "name": "config",
+          "default": "envsync.config.yaml",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "fail-on": {
+          "description": "Conditions to fail on (comma separated or multiple flags)",
+          "name": "fail-on",
+          "hasDynamicHelp": false,
+          "multiple": true,
+          "options": [
+            "missing",
+            "unused",
+            "mismatch",
+            "orphaned"
+          ],
+          "type": "option"
+        },
+        "org": {
+          "description": "Fetch org-level secrets and variables instead of repo-level",
+          "name": "org",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "github-token": {
+          "description": "GitHub API token",
+          "name": "github-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-token": {
+          "description": "Cloudflare API token",
+          "name": "cloudflare-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-account-id": {
+          "description": "Cloudflare Account ID",
+          "name": "cloudflare-account-id",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "ci",
+      "pluginAlias": "envsync-check",
+      "pluginName": "envsync-check",
+      "pluginType": "core",
+      "strict": true,
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "ci.js"
+      ]
+    },
+    "diff": {
+      "aliases": [],
+      "args": {
+        "sourceA": {
+          "description": "First source (reference)",
+          "name": "sourceA",
+          "required": true
+        },
+        "sourceB": {
+          "description": "Second source (comparison)",
+          "name": "sourceB",
+          "required": true
+        }
+      },
+      "description": "Ad-hoc comparison between any two sources",
+      "flags": {
+        "config": {
+          "char": "c",
+          "description": "Path to config file",
+          "name": "config",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "org": {
+          "description": "Fetch org-level secrets and variables instead of repo-level",
+          "name": "org",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "github-token": {
+          "description": "GitHub API token",
+          "name": "github-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-token": {
+          "description": "Cloudflare API token",
+          "name": "cloudflare-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-account-id": {
+          "description": "Cloudflare Account ID",
+          "name": "cloudflare-account-id",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "diff",
+      "pluginAlias": "envsync-check",
+      "pluginName": "envsync-check",
+      "pluginType": "core",
+      "strict": true,
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "diff.js"
+      ]
+    },
+    "init": {
+      "aliases": [],
+      "args": {},
+      "description": "Interactive wizard to create envsync.config.yaml",
+      "flags": {},
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "init",
+      "pluginAlias": "envsync-check",
+      "pluginName": "envsync-check",
+      "pluginType": "core",
+      "strict": true,
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "init.js"
+      ]
+    },
+    "scan": {
+      "aliases": [],
+      "args": {},
+      "description": "Scan for environment variable drift based on config file",
+      "flags": {
+        "config": {
+          "char": "c",
+          "description": "Path to config file",
+          "name": "config",
+          "default": "envsync.config.yaml",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "json": {
+          "description": "Output structured JSON instead of table",
+          "name": "json",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "reveal": {
+          "description": "Show variable values where available (requires interactive confirmation)",
+          "name": "reveal",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Limit scan to a specific named source from config",
+          "name": "source",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "org": {
+          "description": "Fetch org-level secrets and variables instead of repo-level",
+          "name": "org",
+          "allowNo": false,
+          "type": "boolean"
+        },
+        "github-token": {
+          "description": "GitHub API token",
+          "name": "github-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-token": {
+          "description": "Cloudflare API token",
+          "name": "cloudflare-token",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        },
+        "cloudflare-account-id": {
+          "description": "Cloudflare Account ID",
+          "name": "cloudflare-account-id",
+          "hasDynamicHelp": false,
+          "multiple": false,
+          "type": "option"
+        }
+      },
+      "hasDynamicHelp": false,
+      "hiddenAliases": [],
+      "id": "scan",
+      "pluginAlias": "envsync-check",
+      "pluginName": "envsync-check",
+      "pluginType": "core",
+      "strict": true,
+      "enableJsonFlag": false,
+      "isESM": true,
+      "relativePath": [
+        "dist",
+        "commands",
+        "scan.js"
+      ]
+    }
+  },
+  "version": "1.0.0"
+}

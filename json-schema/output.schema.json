@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScanResult",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "object",
+      "properties": {
+        "missing": { "type": "number" },
+        "unused": { "type": "number" },
+        "mismatched": { "type": "number" },
+        "orphaned": { "type": "number" }
+      },
+      "required": ["missing", "unused", "mismatched", "orphaned"]
+    },
+    "details": {
+      "type": "object",
+      "properties": {
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "missingIn": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["name", "missingIn"]
+          }
+        },
+        "unused": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "foundIn": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["name", "foundIn"]
+          }
+        },
+        "mismatched": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "referenceValue": { "type": "string" },
+              "mismatchedIn": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "source": { "type": "string" },
+                    "value": { "type": "string" }
+                  },
+                  "required": ["source", "value"]
+                }
+              }
+            },
+            "required": ["name", "referenceValue", "mismatchedIn"]
+          }
+        },
+        "orphaned": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "foundIn": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": ["name", "foundIn"]
+          }
+        }
+      },
+      "required": ["missing", "unused", "mismatched", "orphaned"]
+    }
+  },
+  "required": ["summary", "details"]
+}

@@ -1,0 +1,8 @@
+reference: .env.example
+sources:
+  - type: local
+    name: local-example
+    path: .env.example
+  - type: local
+    name: local-env
+    path: .env
